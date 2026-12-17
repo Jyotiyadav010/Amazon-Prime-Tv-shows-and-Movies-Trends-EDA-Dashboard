@@ -774,3 +774,8 @@ Public Amazon Prime Movies and TV Shows dataset.
 
 ## 📘 Notebook
 The complete analysis is available in the Jupyter Notebook (`.ipynb`) file in this repository.
+
+## Dashboard Preview
+
+![Dashboard](https://github.com/Jyotiyadav010/amazon-prime-powerbi-dashboard/blob/main/amazon-prime-powerbi-dashboard.png)
+
