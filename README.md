@@ -1,185 +1,547 @@
-Amazon Prime Movies & TV Shows — EDA and Power BI Dashboard
-An end-to-end data analysis project exploring the Amazon Prime Movies and TV Shows catalogue through Exploratory Data Analysis (EDA) and an interactive Power BI dashboard.
+# 🎬 Amazon Prime TV Shows & Movies Trends — EDA & Power BI Dashboard
 
-The project uses catalogue, ratings, genre, country, cast, and crew information to understand the composition and characteristics of the content library and communicate findings through visual analysis.
-Project Overview
-Item	Details
-Project	Amazon Prime Movies & TV Shows Trends
-Project type	Exploratory Data Analysis + Data Visualization
-Contribution	Individual project
-Tools	Python, Pandas, NumPy, Matplotlib, Seaborn, Power BI
-Data sources	Titles dataset and Credits dataset
-Business Objective
-Explore Amazon Prime's catalogue to understand its content mix, genres, ratings, release patterns, and regional distribution. Present the findings in a form that can support content-library analysis and business discussions.
-Scope note: The datasets describe catalogue titles and associated metadata. They do not contain subscriber-level viewing activity, watch time, customer feedback, subscription status, or churn labels. Therefore, this project does not directly measure engagement, retention, or customer churn.
+An exploratory data analysis and business intelligence project on the **Amazon Prime Movies and TV Shows catalogue** to understand content distribution, audience targeting, content quality, genre preferences, regional availability, runtime patterns, and relationships between ratings and popularity metrics.
 
-Problem Statement
-A large streaming catalogue can be difficult to assess without structured analysis. This project examines the available titles and credits data to answer questions such as:
-- How is the catalogue divided between Movies and TV Shows?
-- Which genres and age-certification categories are most represented?
-- How has the release-year distribution changed over time?
-- What does the IMDb rating distribution look like?
+This project uses **Python, Pandas, NumPy, Matplotlib, Seaborn, and Power BI** to transform raw catalogue data into meaningful insights and interactive visualizations.
+
+---
+
+## 📌 Project Overview
+
+### Project Type
+
+**Exploratory Data Analysis (EDA) & Business Intelligence Dashboard**
+
+### Contribution
+
+**Individual Project**
+
+### Business Objective
+
+The primary objective of this project is to analyze Amazon Prime's content catalogue and understand its content strategy through data-driven insights.
+
+The analysis aims to support:
+
+- Better content acquisition decisions
+- Improved audience targeting
+- Genre-based content strategy
+- Better content recommendations
+- Understanding content quality and ratings
+- Regional content expansion
+
+---
+
+## 🎯 Problem Statement
+
+Amazon Prime needs to maintain a diverse, engaging, and high-quality content library to attract and retain subscribers.
+
+This project analyzes the Movies and TV Shows catalogue to answer the following business questions:
+
+- What type of content dominates the platform?
+- Which age groups are primarily targeted?
+- How has content availability changed over time?
+- Which genres dominate the catalogue?
+- What is the overall content quality based on IMDb ratings?
 - Which titles have unusually long runtimes?
-- Which directors and contributors appear most frequently?
-- How do runtimes vary across genres?
-- Which production countries contribute the most titles?
-- How do IMDb and TMDB metrics relate to one another?
-Datasets
-The project uses two related datasets connected through the common id field.
-1. Titles Dataset
-Contains title-level information.
-Column	Description
-id	Unique content identifier
-title	Movie or TV show title
-type	Movie or TV Show
-description	Content description
-release_year	Release year
-age_certification	Age classification
-runtime	Runtime in minutes
-genres	Genre or genres associated with the title
-production_countries	Production country or countries
-seasons	Number of seasons
-imdb_id	IMDb identifier
-imdb_score	IMDb rating
-imdb_votes	Number of IMDb votes
-tmdb_popularity	TMDB popularity metric
-tmdb_score	TMDB rating
-Original dataset size: 9,871 rows × 15 columns, before duplicate removal.
-2. Credits Dataset
-Contains cast and crew information.
-Column	Description
-person_id	Person identifier
-id	Related content identifier
-name	Actor or director name
-character	Character name
-role	Role, such as ACTOR or DIRECTOR
-Original dataset size: 124,235 rows × 5 columns.
-Tools & Technologies
-EDA
-- Python — analysis and data processing
-- Pandas — data cleaning and manipulation
-- NumPy — numerical operations
-- Matplotlib — charts and plots
-- Seaborn — statistical visualizations
-- Jupyter Notebook / Google Colab — development environment
-Dashboard
-- Power BI — interactive data visualization and reporting
-Part 1 — Exploratory Data Analysis (EDA)
-EDA Workflow
-1. Load the titles and credits datasets.
-2. Inspect dataset dimensions, columns, data types, summary statistics, and unique values.
-3. Clean missing and duplicate records.
-4. Prepare fields for analysis.
-5. Perform univariate, bivariate, and multivariate analysis.
-6. Create visualizations.
-7. Interpret findings and derive business-oriented recommendations.
-Data Cleaning & Preparation
-The notebook documents the following preparation steps:
-- Created working copies of the original titles and credits data.
+- Which directors contribute the most movies?
+- How does runtime vary across genres?
+- Which countries produce highly rated content?
+- Which countries contribute the most content?
+- How are ratings, votes, and popularity metrics related?
+
+---
+
+# 📊 Dataset
+
+The project uses two datasets:
+
+### 1. Titles Dataset
+
+Contains information about movies and TV shows, including:
+
+- Content ID
+- Title
+- Type (Movie or TV Show)
+- Release Year
+- Age Certification
+- Runtime
+- Genres
+- Production Countries
+- Seasons
+- IMDb Score
+- IMDb Votes
+- TMDB Popularity
+- TMDB Score
+
+The original titles dataset contains **9,871 rows and 15 columns** before duplicate removal.
+
+### 2. Credits Dataset
+
+Contains information about cast and crew members, including:
+
+- Person ID
+- Content ID
+- Name
+- Character
+- Role (Actor or Director)
+
+The credits dataset initially contains **124,235 records and 5 columns**.
+
+The common `id` column connects both datasets for further analysis of content and creators.
+
+---
+
+# 🛠️ Tech Stack
+
+- **Python** — Programming language
+- **Pandas** — Data manipulation and analysis
+- **NumPy** — Numerical operations
+- **Matplotlib** — Data visualization
+- **Seaborn** — Statistical visualization
+- **Power BI** — Interactive dashboard and business reporting
+- **Jupyter Notebook / Google Colab** — EDA environment
+
+---
+
+# 🔄 EDA Workflow
+
+```text
+Raw Dataset
+     │
+     ▼
+Data Loading
+     │
+     ▼
+Data Understanding
+     │
+     ▼
+Data Cleaning & Wrangling
+     │
+     ▼
+Exploratory Data Analysis
+     │
+     ▼
+Data Visualization
+     │
+     ▼
+Business Insights
+     │
+     ▼
+Business Recommendations
+```
+
+---
+
+# 🧹 Data Cleaning & Wrangling
+
+The analysis first creates copies of the original datasets to preserve the raw data.
+
+### Cleaning Steps
+
+- Created copies of the original `titles` and `credits` datasets.
+- Checked dataset shape, column names, data types, and missing values.
 - Removed rows with missing title values.
 - Filled missing IMDb scores using the column mean.
 - Filled missing runtime values using the column mean.
-- Replaced missing age certifications and genres with "unknown".
-- Removed the description column for the analysis.
-- Reset the index and checked for remaining null values.
-- Removed 3 duplicate records from the titles dataset and 56 duplicate records from the credits dataset.
-Methodological note: Mean imputation changes the distribution of a variable and can reduce its apparent variability. The imputation approach should be considered when interpreting rating and runtime distributions.
-EDA Questions & Visualizations
-#	Analytical question	Visualization	Finding documented in the analysis
-1	How is the catalogue split between Movies and TV Shows?	Count plot	Movies are more numerous than TV Shows.
-2	Which age-certification categories are most represented?	Count plot	Adult/general-audience categories make up a large portion of the catalogue.
-3	How does the number of titles vary by release year?	Line chart	The analysis reports an overall increase in titles across later release years.
-4	Which genres are most common?	Horizontal bar chart	Drama, Comedy, Thriller, and Action are among the prominent genres.
-5	What is the distribution of IMDb scores?	Histogram with KDE	Scores are concentrated mainly around 5–7.
-6	Which movies have the longest runtimes?	Bar chart	A small number of titles have unusually long runtimes.
-7	Which directors have the highest movie counts?	Bar chart	A relatively small group of directors contributes multiple titles.
-8	How does runtime vary by genre?	Box plot	Runtime distributions and outliers vary across genres.
-9	How do average TMDB scores vary by production country?	Horizontal bar chart	Average scores differ across production countries.
-10	Which countries contribute the most titles?	Horizontal bar chart	The US, India, and the UK are among the major contributors.
-11	How are numerical variables related?	Correlation heatmap	IMDb and TMDB scores show a moderate positive correlation (approximately 0.55, as reported in the analysis).
-Key EDA Insights
-- The catalogue contains more Movies than TV Shows.
-- Drama, Comedy, Thriller, and Action are prominent genres.
-- IMDb scores are concentrated largely in the middle range rather than at the extremes.
-- Runtime varies across genres, with some notable outliers.
-- Catalogue contributions are concentrated among a few major production countries.
-- IMDb and TMDB ratings show a moderate positive association in the reported correlation analysis.
-Business Recommendations
-1. Maintain genre diversity: Continue assessing popular genres while leaving room for niche categories.
-2. Review the movie–series mix: Evaluate whether the current balance aligns with the platform's content strategy.
-3. Consider quality alongside volume: Catalogue size alone does not indicate content quality.
-4. Improve metadata completeness: More complete age-certification and genre information can improve catalogue analysis and filtering.
-5. Explore regional diversity: Assess opportunities to represent more production regions.
-6. Use ratings carefully: IMDb and TMDB scores can provide useful context, but they are not direct measures of subscriber satisfaction.
-Part 2 — Power BI Dashboard
-The Power BI dashboard presents the catalogue analysis in an interactive visual format. It complements the Python EDA by allowing users to explore key catalogue dimensions and compare categories through dashboard visuals.
-Dashboard Coverage
-The dashboard work described for this project includes analysis of:
-- Overall catalogue composition and summary cards
-- Movies vs TV Shows
-- Genre distribution
-- Release-year trends
-- Country-wise content distribution
-- Ratings and top-rated titles
-- Actor and director information
-Dashboard Purpose
-The dashboard is intended to make the catalogue easier to explore by bringing important dimensions into one visual reporting experience. It helps users move from individual EDA findings to a consolidated view of the content library.
-Dashboard Preview
-Add screenshots of the actual Power BI report here before publishing the repository. If the dashboard contains multiple report pages, add one screenshot per page and briefly describe each page.
+- Replaced missing age certifications with `"unknown"`.
+- Replaced missing genres with `"unknown"`.
+- Dropped the description column because it was not required for the analysis.
+- Reset the index after cleaning.
+- Performed a final null-value check.
 
-Example Markdown image syntax:
-![Amazon Prime Power BI Dashboard](images/amazon-prime-dashboard.png)
-Only add screenshots that match the final published dashboard.
-Overall Project Takeaways
-This project combines two complementary approaches:
-- EDA in Python: data inspection, cleaning, statistical exploration, visual analysis, and interpretation.
-- Power BI dashboard: visual presentation and interactive exploration of catalogue dimensions.
-Together, they demonstrate a workflow for turning raw catalogue data into structured analysis and clear visual reporting.
-Limitations
-- The analysis is based on catalogue metadata and ratings available in the supplied datasets.
-- Missing values and the selected imputation approach may affect some results.
-- IMDb and TMDB scores are external rating metrics, not direct measures of Amazon Prime customer satisfaction.
+### Duplicate Handling
+
+- Identified and removed 3 duplicate records from the titles dataset.
+- Identified and removed 56 duplicate records from the credits dataset.
+
+---
+
+# 📈 Exploratory Data Analysis (EDA)
+
+The EDA was performed using Python to identify patterns, trends, distributions, and relationships within the Amazon Prime catalogue.
+
+## 1️⃣ Movies vs TV Shows
+
+**Business Question:** How is Amazon Prime's content library distributed between Movies and TV Shows?
+
+**Visualization:** Count Plot
+
+### Key Insights
+
+- Movies are significantly more numerous than TV Shows.
+- Amazon Prime's catalogue is movie-dominant.
+- TV Shows represent a smaller portion of the catalogue.
+
+## 2️⃣ Content Distribution by Age Certification
+
+**Business Question:** What age groups are primarily targeted by Amazon Prime's content?
+
+**Visualization:** Count Plot
+
+### Key Insights
+
+- A large portion of the catalogue falls under adult and general-audience certifications.
+- Comparatively less content is available for very young audiences.
+- Some records have unknown age certification because of missing metadata.
+
+## 3️⃣ Number of Titles Released Per Year
+
+**Business Question:** How has Amazon Prime's content catalogue changed over time?
+
+**Visualization:** Line Chart
+
+### Key Insights
+
+- The number of titles shows an overall increasing trend over the years.
+- Recent years show a sharp increase in content releases.
+- Earlier years contain comparatively fewer titles.
+
+## 4️⃣ Top 10 Genres on Amazon Prime
+
+**Business Question:** Which genres dominate Amazon Prime's content library?
+
+**Visualization:** Horizontal Bar Chart
+
+### Key Insights
+
+- Drama, Comedy, Thriller, and Action are among the dominant genres.
+- These genres appear more frequently than many niche categories.
+- Genre popularity can help guide content acquisition and recommendation strategies.
+
+## 5️⃣ Distribution of IMDb Scores
+
+**Business Question:** What is the overall rating distribution of Amazon Prime's content?
+
+**Visualization:** Histogram with KDE
+
+### Key Insights
+
+- Most IMDb scores are concentrated around 5–7.
+- The distribution is centered around approximately 6.
+- Very few titles have extremely low or extremely high ratings.
+
+## 6️⃣ Top 10 Movies by Runtime
+
+**Business Question:** Which movies have the longest runtimes?
+
+**Visualization:** Bar Chart
+
+### Key Insights
+
+- Some titles have exceptionally long runtimes.
+- "9 Hours" and "Millennium" stand out with unusually high runtimes.
+- Runtime analysis can help improve content classification and viewer expectations.
+
+## 7️⃣ Top 10 Directors by Number of Movies
+
+**Business Question:** Which directors have contributed the highest number of movies?
+
+**Visualization:** Bar Chart
+
+### Key Insights
+
+- A relatively small group of directors contributes a large number of movies.
+- Joseph Kane and Sam Newfield appear prominently among frequent directors.
+- Many directors contribute fewer movies, while a smaller group contributes significantly more.
+
+## 8️⃣ Runtime Distribution by Genre
+
+**Business Question:** How does content runtime vary across different genres?
+
+**Visualization:** Box Plot
+
+### Key Insights
+
+- Comedy, Action, Romance, and Thriller generally have median runtimes around 80–110 minutes.
+- Documentary, History, and War show wider distributions and higher outliers.
+- Reality and Animation tend to have shorter runtimes.
+- Some extreme runtime outliers appear across genres.
+
+## 9️⃣ Top 10 Production Countries by Average TMDB Score
+
+**Business Question:** Which production countries have the highest average TMDB scores?
+
+**Visualization:** Horizontal Bar Chart
+
+### Key Insights
+
+- Average TMDB scores vary across production countries.
+- Some production countries show higher average scores than others.
+- This analysis helps identify regional differences in content ratings.
+
+## 🔟 Top 10 Countries by Content Availability
+
+**Business Question:** Which countries contribute the most content to Amazon Prime's catalogue?
+
+**Visualization:** Horizontal Bar Chart
+
+### Key Insights
+
+- A small number of countries dominate content availability.
+- US, IN, and GB are among the major contributors.
+- The catalogue is geographically concentrated around major production countries.
+
+## 1️⃣1️⃣ Correlation Heatmap
+
+**Business Question:** How are numerical variables in the dataset related to each other?
+
+**Visualization:** Correlation Heatmap
+
+### Key Insights
+
+- IMDb Score and TMDB Score show a moderate positive correlation of approximately 0.55.
+- IMDb Votes and TMDB Popularity show a positive relationship.
+- Release Year and Seasons show a negative relationship.
+
+### Business Value
+
+Correlation analysis helps understand relationships between numerical variables and supports further analytical investigation.
+
+---
+
+# 📊 EDA Analysis Summary
+
+| # | Business Question | Visualization | Main Finding |
+|---|---|---|---|
+| 1 | Movies vs TV Shows? | Count Plot | Movies dominate the catalogue |
+| 2 | Which age groups are targeted? | Count Plot | Adult/general audience content dominates |
+| 3 | How has content changed over time? | Line Chart | Content releases increased over time |
+| 4 | Which genres dominate? | Bar Chart | Drama, Comedy, Thriller and Action are prominent |
+| 5 | What is the rating distribution? | Histogram | Most IMDb scores fall around 5–7 |
+| 6 | Which movies have extreme runtimes? | Bar Chart | Some titles have exceptionally long runtimes |
+| 7 | Which directors contribute most? | Bar Chart | A small group contributes many movies |
+| 8 | How does runtime vary by genre? | Box Plot | Runtime varies across genres |
+| 9 | Which countries have high average ratings? | Bar Chart | Average TMDB scores vary by country |
+| 10 | Which countries contribute most content? | Bar Chart | A few major countries dominate availability |
+| 11 | How are numerical variables related? | Heatmap | Ratings and popularity metrics show relationships |
+
+---
+
+# 📊 Power BI Dashboard
+
+After completing the exploratory data analysis, an interactive dashboard was developed using **Microsoft Power BI** to present important findings in a clear and business-friendly format.
+
+### Dashboard Objectives
+
+- Provide an overview of Amazon Prime's content catalogue.
+- Compare Movies and TV Shows.
+- Understand genre distribution.
+- Analyze content release trends.
+- Explore country-wise content availability.
+- Examine ratings and top-rated titles.
+- Explore actors and directors associated with the catalogue.
+
+### Key Dashboard Components
+
+## 1️⃣ Summary Cards
+
+Displays important catalogue-level metrics to provide a quick overview of the platform's content library.
+
+## 2️⃣ Movies vs TV Shows
+
+Visual comparison of the distribution of Movies and TV Shows to understand the content mix.
+
+## 3️⃣ Genre Analysis
+
+Highlights the most frequently represented genres and helps identify dominant content categories.
+
+## 4️⃣ Release Year Trend
+
+Shows how the content catalogue has changed over time and highlights release patterns.
+
+## 5️⃣ Country-wise Content Distribution
+
+Provides insights into the countries contributing content to the Amazon Prime catalogue.
+
+## 6️⃣ Ratings & Top-rated Titles
+
+Helps explore content ratings and identify highly rated titles.
+
+## 7️⃣ Actors & Directors Analysis
+
+Provides information about cast and creator contributions to the content catalogue.
+
+### Dashboard Preview
+
+<!-- Add your actual Power BI dashboard screenshot here -->
+
+![Amazon Prime Power BI Dashboard](dashboard-screenshot.png)
+
+---
+
+# 💡 Key Business Insights
+
+Based on the combined EDA and dashboard analysis:
+
+- Movies represent a larger share of the content catalogue than TV Shows.
+- Drama, Comedy, Thriller, and Action are among the major genres.
+- Content availability has increased over the years.
+- Most IMDb ratings are concentrated around the 5–7 range.
+- A few major production countries contribute a significant portion of the catalogue.
+- Ratings and popularity metrics show positive relationships.
+- Runtime varies across different genres.
+
+---
+
+# 💼 Business Recommendations
+
+### 1. Strengthen High-Performing Genres
+
+Continue investing in popular genres such as Drama, Comedy, Thriller, and Action while maintaining genre diversity.
+
+### 2. Expand Quality TV Shows
+
+Movies dominate the catalogue, but high-quality TV series can encourage repeat visits and long-term engagement.
+
+### 3. Focus on Quality, Not Only Quantity
+
+Investing in more premium, highly rated titles can strengthen the platform's competitive position.
+
+### 4. Increase Family & Kids Content
+
+More family-friendly content could help expand the audience.
+
+### 5. Improve Runtime Classification
+
+Extremely long content should have clear runtime information and appropriate classification.
+
+### 6. Use Ratings & Popularity in Recommendations
+
+IMDb and TMDB metrics can be explored to support content discovery and recommendation strategies.
+
+### 7. Diversify Production Regions
+
+Amazon Prime can explore underrepresented regions for global content expansion.
+
+### 8. Diversify Creator Partnerships
+
+Investing in emerging and diverse creators can increase content variety and reduce creative dependency.
+
+---
+
+# 🔑 Key Takeaways
+
+- 🎬 Movies dominate the content catalogue.
+- 👥 Adult/general audience content represents a significant share.
+- 🎭 Drama, Comedy, Thriller, and Action are prominent genres.
+- 📈 Content releases have increased over time.
+- ⭐ Most IMDb ratings fall within the 5–7 range.
+- 🌍 A few major production countries contribute a large share of the catalogue.
+- 🎥 A relatively small group of directors contributes many movies.
+- ⏱️ Runtime patterns vary across genres.
+- 📊 Ratings and popularity metrics show relationships.
+
+---
+
+# 🏆 Overall Business Value
+
+This project demonstrates how data analysis and business intelligence tools can convert raw entertainment catalogue data into meaningful insights.
+
+The EDA helps identify patterns and trends, while the Power BI dashboard presents important findings in an interactive and business-friendly format.
+
+The findings can support decision-making in areas such as:
+
+```text
+Content Acquisition
+       ↓
+Genre Strategy
+       ↓
+Audience Targeting
+       ↓
+Content Quality Analysis
+       ↓
+Regional Expansion
+       ↓
+Recommendation Strategy
+       ↓
+Better Viewer Experience
+```
+
+---
+
+# ⚠️ Limitations
+
+- The analysis is based on available catalogue metadata.
+- Missing values exist in several original columns.
+- IMDb and TMDB scores represent rating-platform measurements and should not be treated as direct measures of customer satisfaction.
 - Correlation does not imply causation.
-- The data does not include subscriber-level behaviour, viewing duration, subscription history, or churn outcomes.
-- Dashboard descriptions and conclusions should be checked against the final published Power BI report before sharing.
-Future Improvements
-- Add more detailed comparisons between Movies and TV Shows.
-- Explore cast and director contributions in greater depth.
-- Add filters and drill-through views in Power BI where appropriate.
-- Include additional time-based and country-level comparisons.
-- If subscriber-level data becomes available, investigate viewing behaviour and retention separately.
-Repository Structure
-Update the filenames below to match the files in the final GitHub repository.
-Amazon-Prime-Movies-and-TV-Shows/
+- The analysis identifies patterns and associations rather than proving direct causes of customer churn.
+- The datasets do not contain subscriber-level viewing behaviour, retention, or churn information.
+
+---
+
+# 🚀 Future Improvements
+
+- Perform deeper analysis of Movies and TV Shows separately.
+- Analyze cast-level contribution and popularity.
+- Build a content recommendation system.
+- Perform sentiment analysis on descriptions or reviews where available.
+- Use advanced statistical analysis to study factors associated with higher ratings.
+- Develop predictive models for content popularity or engagement.
+- Enhance the Power BI dashboard with additional interactive filters and KPIs.
+
+---
+
+# 📁 Project Structure
+
+```text
+Amazon-Prime-Tv-shows-and-Movies/
 │
-├── data/
-│   ├── titles.csv
-│   └── credits.csv
+├── Amazon Prime TV Shows and Movies EDA.ipynb
+├── titles.csv
+├── credits.csv
 │
-├── notebooks/
-│   └── Amazon Prime TV Shows and Movies EDA.ipynb
-│
-├── dashboard/
-│   └── Amazon_Prime_Dashboard.pbix
-│
-├── images/
-│   └── amazon-prime-dashboard.png
+├── Dashboard/
+│   ├── Amazon_Prime_Dashboard.pbix
+│   └── dashboard-screenshot.png
 │
 └── README.md
-How to Run the EDA Notebook
-1. Clone the repository:
-git clone https://github.com/Jyotiyadav010/Amazon-Prime-Tv-shows-and-Movies-Trends-EDA-.git
-2. Install the required Python libraries:
-pip install pandas numpy matplotlib seaborn
-3. Open the notebook using Jupyter Notebook, JupyterLab, VS Code, or Google Colab.
-4. Keep the dataset paths consistent with the notebook.
-5. Run the notebook cells in sequence.
-Dashboard Access
-Open the .pbix file in Power BI Desktop. Replace the example filename above with the actual dashboard filename in the repository.
-Author
-Jyoti Yadav
+```
 
-GitHub: Jyotiyadav010
+---
+
+# ▶️ How to Run
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Jyotiyadav010/Amazon-Prime-Tv-shows-and-Movies-Trends-EDA-.git
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install pandas numpy matplotlib seaborn
+```
+
+### 3. Open the Notebook
+
+Open the `.ipynb` file using:
+
+- Google Colab
+- Jupyter Notebook
+- JupyterLab
+- VS Code
+
+### 4. Run the Notebook
+
+Run the cells sequentially to reproduce the analysis and visualizations.
+
+### 5. Open the Power BI Dashboard
+
+Open the `.pbix` file using Power BI Desktop to explore the interactive dashboard.
+
+---
+
+# 👩‍💻 Author
+
+**Jyoti Yadav**
+
+GitHub: [Jyotiyadav010](https://github.com/Jyotiyadav010)
+
+---
+
+⭐ If you found this project useful, consider giving it a star!
 
 ## Dashboard Preview
 
